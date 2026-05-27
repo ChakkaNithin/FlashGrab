@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 @import "tailwindcss";
 
@@ -7,8 +7,8 @@
   --color-secondary: #06B6D4;    /* neon cyan */
   --color-darkbg: #030304;       /* cosmic void pitch black */
   --color-lightbg: #07070A;      /* elevated space slate */
-  --font-outfit: "Syne", sans-serif;
-  --font-inter: "Space Grotesk", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+  --font-inter: "Plus Jakarta Sans", sans-serif;
   --animate-marquee-slow: marquee 20s linear infinite;
   
   @keyframes marquee {
