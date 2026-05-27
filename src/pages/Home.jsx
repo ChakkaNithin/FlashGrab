@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowDown, Flame, Timer, ShoppingBag, ShieldCheck, Heart, Award, ArrowRight } from 'lucide-react';
 import { ThreeHeroCanvas } from '../components/ThreeHeroCanvas';
