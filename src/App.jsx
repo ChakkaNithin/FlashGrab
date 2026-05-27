@@ -39,11 +39,11 @@ const Footer = () => {
     <footer className="bg-[#0C0C0C] border-t border-white/5 pt-16 pb-8 mt-20 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        {/* Top Row: Logo & Tagline */}
+        {/* Top Row: Logo Lockup */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pb-8 border-b border-white/5">
-          <Logo className="h-9" />
-          <span className="font-outfit font-black text-[#FF4500] uppercase tracking-widest text-[11px] animate-pulse">
-            ⚡ {BRAND_CONFIG.tagline}
+          <Logo className="h-12" showTagline={true} />
+          <span className="font-outfit font-black text-[#FF4500] uppercase tracking-widest text-[10px] animate-pulse bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+            ⚡ Active Flash Drops
           </span>
         </div>
 
