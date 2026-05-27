@@ -107,8 +107,8 @@ export const ProductCard = ({ product, showTimer = false }) => {
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative flex flex-col w-full rounded-xl glass-card border border-white/5 overflow-hidden transition-all duration-300 hover:border-primary/30 group hover:shadow-[0_0_25px_rgba(255,69,0,0.15)] cursor-pointer"
-      whileHover={{ y: -5 }}
+      className="relative flex flex-col w-full rounded-2xl glass-card border border-white/5 overflow-hidden transition-all duration-500 hover:border-primary/45 group hover:shadow-[0_0_35px_rgba(255,69,0,0.22)] cursor-pointer sheen-effect"
+      whileHover={{ y: -6 }}
     >
       <Link to={`/product/${product.handle}`} className="flex flex-col h-full z-10">
         
@@ -207,12 +207,12 @@ export const ProductCard = ({ product, showTimer = false }) => {
             onClick={handleAddToCart}
             disabled={!product.availableForSale}
             whileTap={product.availableForSale ? { scale: 0.95 } : {}}
-            className={`w-full mt-4 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-outfit font-black text-xs uppercase tracking-widest transition-all duration-300 z-20 ${
+            className={`w-full mt-4 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-outfit font-black text-xs uppercase tracking-widest transition-all duration-300 z-20 ${
               !product.availableForSale
                 ? 'bg-neutral-800 text-neutral-500 cursor-not-allowed border border-neutral-700/20'
                 : isAdded
                 ? 'bg-green-600 text-white shadow-md'
-                : 'bg-primary hover:bg-[#FF5714] text-white shadow-md hover:shadow-primary/20 border border-primary/20'
+                : 'btn-flash'
             }`}
           >
             <ShoppingBag className="w-3.5 h-3.5" />

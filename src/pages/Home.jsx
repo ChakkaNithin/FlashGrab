@@ -99,6 +99,10 @@ export const Home = () => {
         {/* Three.js animated micro-particle system */}
         <ThreeHeroCanvas />
 
+        {/* Breathing glowing neon backdrop auroras */}
+        <div className="absolute top-[10%] left-[-10%] w-[450px] h-[450px] rounded-full bg-[#FF4500]/15 blur-[150px] pointer-events-none animate-pulse" />
+        <div className="absolute bottom-[10%] right-[-10%] w-[450px] h-[450px] rounded-full bg-[#FFB800]/10 blur-[150px] pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />
+
         {/* Foreground Layout */}
         <div className="relative max-w-5xl mx-auto px-4 text-center z-10 space-y-6 md:space-y-8 pointer-events-auto">
           {/* Tagline Pill */}
