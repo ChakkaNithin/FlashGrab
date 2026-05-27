@@ -33,12 +33,12 @@ const getSeason = () => {
 const CategoryCard = ({ cat }) => {
   const x = useMotionValue(200);
   const y = useMotionValue(200);
-  const rotateX = useTransform(y, [0, 400], [8, -8]);
-  const rotateY = useTransform(x, [0, 400], [-8, 8]);
+  const rotateX = useTransform(y, [0, 400], [6, -6]);
+  const rotateY = useTransform(x, [0, 400], [-6, 6]);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    x.set((( e.clientX - rect.left) / rect.width) * 400);
+    x.set(((e.clientX - rect.left) / rect.width) * 400);
     y.set(((e.clientY - rect.top) / rect.height) * 400);
   };
 
@@ -52,27 +52,27 @@ const CategoryCard = ({ cat }) => {
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative h-64 rounded-2xl glass-card overflow-hidden group border border-white/5 hover:border-primary/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,69,0,0.4)] cursor-pointer"
+      className="relative h-64 rounded-2xl glass-card cyber-border overflow-hidden group transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,69,0,0.3)] cursor-pointer"
       whileHover={{ y: -5 }}
     >
       <Link to={`/category/${cat.handle}`} className="absolute inset-0 flex flex-col justify-end p-5 z-10">
         {/* Backdrop Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/95 via-[#0C0C0C]/45 to-transparent z-0 transition-opacity duration-300 group-hover:opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#040406]/98 via-[#040406]/40 to-transparent z-0 transition-opacity duration-300 group-hover:opacity-90" />
         
         {/* Image */}
         <img
           src={cat.image}
           alt={cat.label}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover z-[-1] transition-transform duration-500 group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-cover z-[-1] transition-transform duration-700 group-hover:scale-106"
         />
 
         {/* Title & Count */}
         <div className="relative z-10">
-          <h3 className="font-outfit font-black text-lg sm:text-xl uppercase tracking-wider text-white group-hover:text-primary transition-colors">
+          <h3 className="font-outfit font-black text-lg uppercase tracking-wider text-white group-hover:text-primary transition-colors">
             {cat.label}
           </h3>
-          <p className="text-white/40 font-outfit text-xs font-bold mt-1">
+          <p className="text-white/40 font-outfit text-[10px] font-black tracking-widest uppercase mt-1">
             {cat.count} Items Listed
           </p>
         </div>
@@ -85,8 +85,8 @@ const CategoryCard = ({ cat }) => {
 const HeroCTAButton = ({ onClick }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-50, 50], [10, -10]);
-  const rotateY = useTransform(x, [-50, 50], [-10, 10]);
+  const rotateX = useTransform(y, [-50, 50], [8, -8]);
+  const rotateY = useTransform(x, [-50, 50], [-8, 8]);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -107,8 +107,8 @@ const HeroCTAButton = ({ onClick }) => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.97 }}
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.96 }}
       className="btn-flash text-xs sm:text-sm px-8 py-4 rounded-full flex items-center gap-2.5 shadow-2xl"
     >
       <ShoppingBag className="w-4 h-4" />
@@ -119,7 +119,6 @@ const HeroCTAButton = ({ onClick }) => {
 };
 
 export const Home = () => {
-  const { formatPrice } = useCurrency();
   const season = getSeason();
   const trustBarRef = useRef(null);
 
@@ -182,9 +181,9 @@ export const Home = () => {
     
     gsap.from(badges, {
       opacity: 0,
-      y: 40,
-      duration: 0.8,
-      stagger: 0.15,
+      y: 35,
+      duration: 0.7,
+      stagger: 0.12,
       ease: 'power3.out',
       scrollTrigger: {
         trigger: trustBarRef.current,
@@ -215,6 +214,8 @@ export const Home = () => {
 
   return (
     <div className="relative w-full">
+      {/* Decorative second aurora layer defined in index.css */}
+      <div className="aurora-second" />
 
       {/* --- SECTION 2: HERO --- */}
       <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
@@ -222,27 +223,30 @@ export const Home = () => {
         <ThreeHeroCanvas />
 
         {/* Breathing glowing neon backdrop auroras */}
-        <div className="absolute top-[10%] left-[-10%] w-[450px] h-[450px] rounded-full bg-[#FF4500]/15 blur-[150px] pointer-events-none animate-pulse" />
-        <div className="absolute bottom-[10%] right-[-10%] w-[450px] h-[450px] rounded-full bg-[#FFB800]/10 blur-[150px] pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-[12%] left-[-5%] w-[450px] h-[450px] rounded-full bg-[#FF4500]/10 blur-[130px] pointer-events-none animate-pulse" />
+        <div className="absolute bottom-[10%] right-[-5%] w-[450px] h-[450px] rounded-full bg-[#FFB800]/8 blur-[130px] pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />
 
         {/* Foreground Layout */}
-        <div className="relative max-w-5xl mx-auto px-4 text-center z-10 space-y-6 md:space-y-8 pointer-events-auto">
+        <div className="relative max-w-5xl mx-auto px-4 text-center z-10 space-y-6 md:space-y-7 pointer-events-auto mt-8">
           {/* Tagline Pill */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 bg-[#FF4500]/15 border border-[#FF4500]/30 px-4.5 py-1.5 rounded-full"
+            className="inline-flex items-center gap-2 bg-[#FF4500]/12 border border-[#FF4500]/25 px-4 py-1.5 rounded-full shadow-[0_0_15px_rgba(255,69,0,0.1)]"
           >
-            <span className="animate-ping w-2 h-2 rounded-full bg-primary" />
-            <span className="font-outfit font-black text-xs uppercase tracking-widest text-[#FF4500]">
-              ⚡ FLASH DEALS — LIVE NOW
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+            </span>
+            <span className="font-outfit font-black text-[10px] uppercase tracking-widest text-[#FF4500]">
+              FLASH DEALS — LIVE NOW
             </span>
           </motion.div>
 
           {/* Staggered Heading */}
-          <h1 className="font-outfit font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tighter leading-[0.95] text-white">
+          <h1 className="font-outfit font-black text-4xl sm:text-6xl md:text-8xl uppercase tracking-tighter leading-[0.92] text-white">
             <motion.span
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1 }}
               className="block"
@@ -250,7 +254,7 @@ export const Home = () => {
               Deals That
             </motion.span>
             <motion.span
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
               className="block text-gradient-primary"
@@ -259,70 +263,74 @@ export const Home = () => {
             </motion.span>
           </h1>
 
-          {/* Subtext — exact spec wording */}
+          {/* Subtext */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="text-white/60 font-outfit text-sm sm:text-lg max-w-xl mx-auto tracking-wide leading-relaxed"
+            className="text-white/50 font-outfit text-sm sm:text-base max-w-lg mx-auto tracking-widest leading-relaxed uppercase font-bold"
           >
             Grab The Movement — Shop the world's best products, shipped free worldwide
           </motion.p>
 
-          {/* Countdown Clock Display */}
+          {/* Spaceship Flight Control Style Countdown Board */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.4 }}
-            className="flex items-center justify-center gap-3.5 sm:gap-6 py-4"
+            className="inline-flex items-center justify-center gap-3.5 sm:gap-6 py-4.5 px-6 rounded-2xl glass-card border border-white/10 shadow-2xl relative mx-auto"
           >
+            <div className="absolute -top-2.5 left-6 bg-[#040406] px-2 text-[8px] font-outfit font-black uppercase text-[#FFB800] tracking-widest border border-white/5 rounded">
+              System Timer
+            </div>
+            
             {/* Hours */}
             <div className="flex flex-col items-center">
               <div className="flex gap-1">
                 {hrs.split('').map((char, i) => (
-                  <span key={`h-${i}`} className="countdown-digit w-9 h-14 sm:w-12 sm:h-18 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-4xl text-[#FFB800]">
+                  <span key={`h-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#FFB800]">
                     {char}
                   </span>
                 ))}
               </div>
-              <span className="text-[10px] uppercase font-outfit font-bold tracking-widest text-white/40 mt-2">Hours</span>
+              <span className="text-[9px] uppercase font-outfit font-black tracking-widest text-white/40 mt-2">Hrs</span>
             </div>
 
-            <span className="text-xl sm:text-3xl text-white/40 font-bold mb-6">:</span>
+            <span className="text-xl sm:text-2xl text-white/30 font-bold mb-5 animate-pulse">:</span>
 
             {/* Minutes */}
             <div className="flex flex-col items-center">
               <div className="flex gap-1">
                 {mins.split('').map((char, i) => (
-                  <span key={`m-${i}`} className="countdown-digit w-9 h-14 sm:w-12 sm:h-18 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-4xl text-[#FFB800]">
+                  <span key={`m-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#FFB800]">
                     {char}
                   </span>
                 ))}
               </div>
-              <span className="text-[10px] uppercase font-outfit font-bold tracking-widest text-white/40 mt-2">Minutes</span>
+              <span className="text-[9px] uppercase font-outfit font-black tracking-widest text-white/40 mt-2">Mins</span>
             </div>
 
-            <span className="text-xl sm:text-3xl text-white/40 font-bold mb-6">:</span>
+            <span className="text-xl sm:text-2xl text-white/30 font-bold mb-5 animate-pulse">:</span>
 
             {/* Seconds */}
             <div className="flex flex-col items-center">
               <div className="flex gap-1">
                 {secs.split('').map((char, i) => (
-                  <span key={`s-${i}`} className="countdown-digit w-9 h-14 sm:w-12 sm:h-18 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-4xl text-[#FF4500] animate-pulse">
+                  <span key={`s-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#FF4500] shadow-[0_0_10px_rgba(255,69,0,0.15)]">
                     {char}
                   </span>
                 ))}
               </div>
-              <span className="text-[10px] uppercase font-outfit font-bold tracking-widest text-white/40 mt-2">Seconds</span>
+              <span className="text-[9px] uppercase font-outfit font-black tracking-widest text-white/40 mt-2">Secs</span>
             </div>
           </motion.div>
 
           {/* CTA Action button with 3D tilt */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="flex justify-center"
+            transition={{ delay: 0.45 }}
+            className="flex justify-center pt-2"
             style={{ perspective: 800 }}
           >
             <HeroCTAButton onClick={handleHeroCTAClick} />
@@ -331,21 +339,24 @@ export const Home = () => {
 
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 pointer-events-none select-none z-10">
-          <span className="text-[9px] uppercase font-outfit font-bold tracking-widest text-white/30">Scroll Down</span>
-          <ArrowDown className="w-4 h-4 text-white/40 animate-bounce" />
+          <span className="text-[9px] uppercase font-outfit font-black tracking-widest text-white/20">Scroll Down</span>
+          <ArrowDown className="w-3.5 h-3.5 text-white/30 animate-bounce" />
         </div>
       </section>
 
 
       {/* --- SECTION 3: SEASONAL RECOMMENDATIONS --- */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-8">
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        {/* Soft glowing ambient backing element */}
+        <div className="absolute top-[20%] left-[20%] w-[500px] h-[300px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <div className="text-white/40 text-xs font-outfit font-bold uppercase tracking-widest mb-1.5">
+            <div className="text-white/40 text-[9px] uppercase font-outfit font-black tracking-widest mb-1.5">
               Handpicked Curation
             </div>
             <h2 className="font-outfit font-black text-2xl sm:text-4xl uppercase tracking-tighter text-white">
-              {season.emoji} {season.label} — Handpicked For This Season
+              {season.emoji} {season.label} — Dynamic Release
             </h2>
           </div>
         </div>
@@ -362,10 +373,10 @@ export const Home = () => {
 
 
       {/* --- SECTION 4: CATEGORY GRID --- */}
-      <section className="py-16 bg-[#111115]/30 border-y border-white/5">
+      <section className="py-24 bg-[#08080C]/40 border-y border-white/5 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-[#FF4500] text-xs font-outfit font-bold uppercase tracking-widest">
+          <div className="text-center mb-14">
+            <span className="text-[#FF4500] text-[10px] uppercase font-outfit font-black tracking-widest">
               Catalog Collections
             </span>
             <h2 className="font-outfit font-black text-3xl sm:text-4xl uppercase tracking-tighter text-white mt-1">
@@ -383,16 +394,19 @@ export const Home = () => {
 
 
       {/* --- SECTION 5: FLASH DEALS --- */}
-      <section id="flash-deals" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-1.5 bg-[#FFB800]/10 border border-[#FFB800]/30 px-3 py-1 rounded-full text-[#FFB800] mb-2.5">
+      <section id="flash-deals" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        {/* Glow backlight */}
+        <div className="absolute bottom-[20%] right-[10%] w-[450px] h-[250px] bg-secondary/3 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center gap-1.5 bg-[#FFB800]/10 border border-[#FFB800]/25 px-3.5 py-1.5 rounded-full text-[#FFB800] mb-3">
             <Timer className="w-3.5 h-3.5 animate-pulse" />
-            <span className="font-outfit font-black text-[10px] uppercase tracking-widest">Limited Supply</span>
+            <span className="font-outfit font-black text-[9px] uppercase tracking-widest">System Drop Limit</span>
           </div>
           <h2 className="font-outfit font-black text-3xl sm:text-5xl uppercase tracking-tighter text-white">
-            ⚡ Flash Deals — Grab Before They're Gone
+            ⚡ Flash Deals — Grab Now
           </h2>
-          <p className="text-white/50 text-sm mt-2 font-medium max-w-md mx-auto">
+          <p className="text-white/40 text-sm mt-2 font-medium max-w-md mx-auto uppercase tracking-wide">
             These exclusive drops are discounted for the next 24 hours only. Stocks are extremely low!
           </p>
         </div>
@@ -406,10 +420,10 @@ export const Home = () => {
 
 
       {/* --- SECTION 6: TRENDING NOW MARQUEE --- */}
-      <section className="py-12 bg-[#0C0C0C]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6.5">
+      <section className="py-16 bg-[#040406] border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
           <div className="flex items-center gap-2">
-            <Flame className="w-5 h-5 text-[#FF4500] animate-bounce" />
+            <Flame className="w-5 h-5 text-[#FF4500] animate-pulse" />
             <h2 className="font-outfit font-black text-lg uppercase tracking-wider text-white">
               🔥 Trending Now
             </h2>
@@ -420,65 +434,68 @@ export const Home = () => {
 
 
       {/* --- SECTION 7: TRUST BAR with GSAP ScrollTrigger stagger --- */}
-      <section className="py-16 bg-[#111115]/20 border-t border-white/5">
-        <div ref={trustBarRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 bg-[#08080C]/25 border-t border-white/5 relative overflow-hidden">
+        {/* Structural dots backgrounds */}
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+
+        <div ref={trustBarRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Badge 1 */}
-            <div className="trust-badge flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-all">
+            <div className="trust-badge flex items-start gap-4 p-5 rounded-2xl glass-card cyber-border transition-all">
               <div className="p-3 bg-primary/10 rounded-full border border-primary/20 text-primary">
                 <TruckIcon className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-outfit font-bold text-sm text-white uppercase tracking-wider">
-                  🚚 Free Worldwide Shipping
+                <h4 className="font-outfit font-extrabold text-xs text-white uppercase tracking-widest">
+                  🚚 Free Shipping
                 </h4>
-                <p className="text-white/50 text-xs mt-1.5 leading-relaxed">
+                <p className="text-white/40 text-[10px] mt-1.5 leading-relaxed font-bold uppercase tracking-wider">
                   On every order, zero minimums
                 </p>
               </div>
             </div>
 
             {/* Badge 2 */}
-            <div className="trust-badge flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-all">
+            <div className="trust-badge flex items-start gap-4 p-5 rounded-2xl glass-card cyber-border transition-all">
               <div className="p-3 bg-[#FFB800]/10 rounded-full border border-[#FFB800]/20 text-[#FFB800]">
                 <Lock className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-outfit font-bold text-sm text-white uppercase tracking-wider">
+                <h4 className="font-outfit font-extrabold text-xs text-white uppercase tracking-widest">
                   🔒 Secure Payments
                 </h4>
-                <p className="text-white/50 text-xs mt-1.5 leading-relaxed">
+                <p className="text-white/40 text-[10px] mt-1.5 leading-relaxed font-bold uppercase tracking-wider">
                   Razorpay protected checkout
                 </p>
               </div>
             </div>
 
             {/* Badge 3 */}
-            <div className="trust-badge flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-all">
+            <div className="trust-badge flex items-start gap-4 p-5 rounded-2xl glass-card cyber-border transition-all">
               <div className="p-3 bg-primary/10 rounded-full border border-primary/20 text-primary">
                 <Globe className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-outfit font-bold text-sm text-white uppercase tracking-wider">
-                  🌍 Ships To 200+ Countries
+                <h4 className="font-outfit font-extrabold text-xs text-white uppercase tracking-widest">
+                  🌍 Global Delivery
                 </h4>
-                <p className="text-white/50 text-xs mt-1.5 leading-relaxed">
-                  We deliver everywhere
+                <p className="text-white/40 text-[10px] mt-1.5 leading-relaxed font-bold uppercase tracking-wider">
+                  We deliver to 200+ countries
                 </p>
               </div>
             </div>
 
             {/* Badge 4 */}
-            <div className="trust-badge flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-all">
+            <div className="trust-badge flex items-start gap-4 p-5 rounded-2xl glass-card cyber-border transition-all">
               <div className="p-3 bg-[#FFB800]/10 rounded-full border border-[#FFB800]/20 text-[#FFB800]">
                 <MessageCircle className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-outfit font-bold text-sm text-white uppercase tracking-wider">
-                  💬 We're Here To Help
+                <h4 className="font-outfit font-extrabold text-xs text-white uppercase tracking-widest">
+                  💬 Direct Support
                 </h4>
-                <p className="text-white/50 text-xs mt-1.5 leading-relaxed">
-                  Reach us at {BRAND_CONFIG.email}
+                <p className="text-white/40 text-[10px] mt-1.5 leading-relaxed font-bold uppercase tracking-wider font-mono">
+                  {BRAND_CONFIG.email}
                 </p>
               </div>
             </div>
