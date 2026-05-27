@@ -46,7 +46,7 @@ export const Category = () => {
       {/* Header */}
       <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <span className="text-[#FF4500] text-xs font-outfit font-bold uppercase tracking-widest">
+          <span className="text-[#8B5CF6] text-xs font-outfit font-bold uppercase tracking-widest">
             Collection Catalog
           </span>
           <h1 className="font-outfit font-black text-3xl sm:text-5xl uppercase tracking-tighter text-white mt-1">

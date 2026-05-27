@@ -164,7 +164,7 @@ export const ProductDetail = () => {
                   key={idx}
                   className={`w-4 h-4 ${
                     idx < Math.floor(product.rating || 4.5)
-                      ? 'text-[#FFB800] fill-[#FFB800]'
+                      ? 'text-[#06B6D4] fill-[#06B6D4]'
                       : 'text-neutral-700'
                   }`}
                 />
@@ -185,7 +185,7 @@ export const ProductDetail = () => {
                 <span className="font-outfit text-base text-white/40 line-through">
                   {formatPrice(product.compareAtPrice)}
                 </span>
-                <span className="text-xs bg-[#FF4500]/15 text-[#FF4500] font-outfit font-black px-2.5 py-0.5 rounded border border-[#FF4500]/25 animate-pulse">
+                <span className="text-xs bg-[#8B5CF6]/15 text-[#8B5CF6] font-outfit font-black px-2.5 py-0.5 rounded border border-[#8B5CF6]/25 animate-pulse">
                   Save {formatPrice(product.compareAtPrice - product.price)}
                 </span>
               </>
@@ -307,7 +307,7 @@ export const ProductDetail = () => {
             onClick={toggleWishlist}
             className={`w-full sm:w-auto px-5 py-2.5 rounded-lg border font-outfit font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${
               isWishlisted
-                ? 'bg-[#FF4500]/10 border-primary text-primary'
+                ? 'bg-primary/10 border-primary text-primary'
                 : 'border-white/5 text-white/60 hover:text-white hover:border-white/20'
             }`}
           >

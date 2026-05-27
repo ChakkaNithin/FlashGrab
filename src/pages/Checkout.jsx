@@ -74,7 +74,7 @@ export const Checkout = () => {
         contact: formData.phone,
       },
       theme: {
-        color: '#FF4500'
+        color: '#8B5CF6'
       },
       modal: {
         ondismiss: function () {
@@ -251,7 +251,7 @@ export const Checkout = () => {
               3. Secure Payment via Razorpay
             </h3>
             <div className="flex items-center gap-3 p-4 bg-[#111115] border border-white/5 rounded-xl text-xs text-white/60">
-              <CreditCard className="w-5 h-5 text-[#FFB800] flex-shrink-0" />
+              <CreditCard className="w-5 h-5 text-[#06B6D4] flex-shrink-0" />
               <div>
                 <p className="font-outfit font-bold text-white/80">
                   {isRazorpayConfigured ? 'Razorpay Secure Gateway' : 'Demo Checkout Mode'}
@@ -347,7 +347,7 @@ export const Checkout = () => {
                 {BRAND_CONFIG.shippingPolicy.badge}
               </p>
               <p className="flex items-center gap-1.5 font-outfit font-bold text-white/80">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#FFB800]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#06B6D4]" />
                 Razorpay Protected Security System
               </p>
             </div>

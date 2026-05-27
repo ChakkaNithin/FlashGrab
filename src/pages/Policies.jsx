@@ -36,19 +36,19 @@ const ShippingPolicy = () => (
 
 const ReturnPolicy = () => (
   <section className="p-6 sm:p-8 rounded-2xl glass-card border border-white/5 space-y-4">
-    <h2 className="font-outfit font-black text-xl uppercase tracking-wider text-[#FFB800] flex items-center gap-2">
+    <h2 className="font-outfit font-black text-xl uppercase tracking-wider text-[#06B6D4] flex items-center gap-2">
       <ShieldCheck className="w-6 h-6" />
       Return & Refund Policy
     </h2>
     <div className="text-white/60 text-sm leading-relaxed space-y-3">
-      <p className="bg-[#FFB800]/10 border border-[#FFB800]/25 p-4 rounded-xl font-outfit font-bold text-white text-xs leading-normal">
+      <p className="bg-[#06B6D4]/10 border border-[#06B6D4]/25 p-4 rounded-xl font-outfit font-bold text-white text-xs leading-normal">
         ⚠️ "{BRAND_CONFIG.returnPolicy.text}"
       </p>
       <p>
         <strong>Our Guarantee:</strong> We do not require you to pack, print labels, or pay expensive cross-border shipping to return items. That represents unnecessary friction!
       </p>
       <p>
-        Instead, if your item arrives damaged, non-functioning, or you receive the incorrect specification/color, simply email us within 7 days of delivery at <a href={`mailto:${BRAND_CONFIG.email}`} className="font-mono text-[#FFB800] font-bold hover:underline">{BRAND_CONFIG.email}</a> with photo/video proof, and we will issue a complete refund or re-dispatch a brand new item free of charge. Keep the original product!
+        Instead, if your item arrives damaged, non-functioning, or you receive the incorrect specification/color, simply email us within 7 days of delivery at <a href={`mailto:${BRAND_CONFIG.email}`} className="font-mono text-[#06B6D4] font-bold hover:underline">{BRAND_CONFIG.email}</a> with photo/video proof, and we will issue a complete refund or re-dispatch a brand new item free of charge. Keep the original product!
       </p>
     </div>
   </section>
@@ -91,7 +91,7 @@ export const Policies = () => {
       
       {/* Title */}
       <div className="text-center mb-6">
-        <span className="text-[#FF4500] text-xs font-outfit font-bold uppercase tracking-widest bg-[#FF4500]/10 px-3 py-1 rounded border border-[#FF4500]/25">
+        <span className="text-[#8B5CF6] text-xs font-outfit font-bold uppercase tracking-widest bg-[#8B5CF6]/10 px-3 py-1 rounded border border-[#8B5CF6]/25">
           Legal Frameworks
         </span>
         <h1 className="font-outfit font-black text-4xl sm:text-5xl uppercase tracking-tighter text-white mt-4">

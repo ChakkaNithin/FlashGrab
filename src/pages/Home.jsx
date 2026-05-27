@@ -52,12 +52,12 @@ const CategoryCard = ({ cat }) => {
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative h-64 rounded-2xl glass-card cyber-border overflow-hidden group transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,69,0,0.3)] cursor-pointer"
+      className="relative h-64 rounded-2xl glass-card cyber-border overflow-hidden group transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.35)] cursor-pointer"
       whileHover={{ y: -5 }}
     >
       <Link to={`/category/${cat.handle}`} className="absolute inset-0 flex flex-col justify-end p-5 z-10">
         {/* Backdrop Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#040406]/98 via-[#040406]/40 to-transparent z-0 transition-opacity duration-300 group-hover:opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#030304]/98 via-[#030304]/40 to-transparent z-0 transition-opacity duration-300 group-hover:opacity-90" />
         
         {/* Image */}
         <img
@@ -72,7 +72,7 @@ const CategoryCard = ({ cat }) => {
           <h3 className="font-outfit font-black text-lg uppercase tracking-wider text-white group-hover:text-primary transition-colors">
             {cat.label}
           </h3>
-          <p className="text-white/40 font-outfit text-[10px] font-black tracking-widest uppercase mt-1">
+          <p className="text-white/40 font-outfit text-[9px] font-black tracking-widest uppercase mt-1">
             {cat.count} Items Listed
           </p>
         </div>
@@ -223,8 +223,8 @@ export const Home = () => {
         <ThreeHeroCanvas />
 
         {/* Breathing glowing neon backdrop auroras */}
-        <div className="absolute top-[12%] left-[-5%] w-[450px] h-[450px] rounded-full bg-[#FF4500]/10 blur-[130px] pointer-events-none animate-pulse" />
-        <div className="absolute bottom-[10%] right-[-5%] w-[450px] h-[450px] rounded-full bg-[#FFB800]/8 blur-[130px] pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-[12%] left-[-5%] w-[450px] h-[450px] rounded-full bg-[#8B5CF6]/8 blur-[130px] pointer-events-none animate-pulse" />
+        <div className="absolute bottom-[10%] right-[-5%] w-[450px] h-[450px] rounded-full bg-[#06B6D4]/6 blur-[130px] pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />
 
         {/* Foreground Layout */}
         <div className="relative max-w-5xl mx-auto px-4 text-center z-10 space-y-6 md:space-y-7 pointer-events-auto mt-8">
@@ -232,13 +232,13 @@ export const Home = () => {
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 bg-[#FF4500]/12 border border-[#FF4500]/25 px-4 py-1.5 rounded-full shadow-[0_0_15px_rgba(255,69,0,0.1)]"
+            className="inline-flex items-center gap-2 bg-[#8B5CF6]/12 border border-[#8B5CF6]/25 px-4 py-1.5 rounded-full shadow-[0_0_15px_rgba(139,92,246,0.1)]"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            <span className="font-outfit font-black text-[10px] uppercase tracking-widest text-[#FF4500]">
+            <span className="font-outfit font-black text-[10px] uppercase tracking-widest text-[#8B5CF6]">
               FLASH DEALS — LIVE NOW
             </span>
           </motion.div>
@@ -280,7 +280,7 @@ export const Home = () => {
             transition={{ delay: 0.4 }}
             className="inline-flex items-center justify-center gap-3.5 sm:gap-6 py-4.5 px-6 rounded-2xl glass-card border border-white/10 shadow-2xl relative mx-auto"
           >
-            <div className="absolute -top-2.5 left-6 bg-[#040406] px-2 text-[8px] font-outfit font-black uppercase text-[#FFB800] tracking-widest border border-white/5 rounded">
+            <div className="absolute -top-2.5 left-6 bg-[#030304] px-2 text-[8px] font-outfit font-black uppercase text-[#06B6D4] tracking-widest border border-white/5 rounded">
               System Timer
             </div>
             
@@ -288,7 +288,7 @@ export const Home = () => {
             <div className="flex flex-col items-center">
               <div className="flex gap-1">
                 {hrs.split('').map((char, i) => (
-                  <span key={`h-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#FFB800]">
+                  <span key={`h-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#06B6D4]">
                     {char}
                   </span>
                 ))}
@@ -302,7 +302,7 @@ export const Home = () => {
             <div className="flex flex-col items-center">
               <div className="flex gap-1">
                 {mins.split('').map((char, i) => (
-                  <span key={`m-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#FFB800]">
+                  <span key={`m-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#06B6D4]">
                     {char}
                   </span>
                 ))}
@@ -316,7 +316,7 @@ export const Home = () => {
             <div className="flex flex-col items-center">
               <div className="flex gap-1">
                 {secs.split('').map((char, i) => (
-                  <span key={`s-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#FF4500] shadow-[0_0_10px_rgba(255,69,0,0.15)]">
+                  <span key={`s-${i}`} className="countdown-digit w-9 h-14 sm:w-11 sm:h-16 rounded-lg flex items-center justify-center font-mono font-black text-2xl sm:text-3xl text-[#8B5CF6] shadow-[0_0_10px_rgba(139,92,246,0.15)]">
                     {char}
                   </span>
                 ))}
@@ -373,10 +373,10 @@ export const Home = () => {
 
 
       {/* --- SECTION 4: CATEGORY GRID --- */}
-      <section className="py-24 bg-[#08080C]/40 border-y border-white/5 relative">
+      <section className="py-24 bg-[#07070A]/40 border-y border-white/5 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <span className="text-[#FF4500] text-[10px] uppercase font-outfit font-black tracking-widest">
+            <span className="text-[#8B5CF6] text-[10px] uppercase font-outfit font-black tracking-widest">
               Catalog Collections
             </span>
             <h2 className="font-outfit font-black text-3xl sm:text-4xl uppercase tracking-tighter text-white mt-1">
@@ -399,7 +399,7 @@ export const Home = () => {
         <div className="absolute bottom-[20%] right-[10%] w-[450px] h-[250px] bg-secondary/3 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-1.5 bg-[#FFB800]/10 border border-[#FFB800]/25 px-3.5 py-1.5 rounded-full text-[#FFB800] mb-3">
+          <div className="inline-flex items-center gap-1.5 bg-[#06B6D4]/10 border border-[#06B6D4]/25 px-3.5 py-1.5 rounded-full text-[#06B6D4] mb-3">
             <Timer className="w-3.5 h-3.5 animate-pulse" />
             <span className="font-outfit font-black text-[9px] uppercase tracking-widest">System Drop Limit</span>
           </div>
@@ -420,10 +420,10 @@ export const Home = () => {
 
 
       {/* --- SECTION 6: TRENDING NOW MARQUEE --- */}
-      <section className="py-16 bg-[#040406] border-t border-white/5">
+      <section className="py-16 bg-[#030304] border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
           <div className="flex items-center gap-2">
-            <Flame className="w-5 h-5 text-[#FF4500] animate-pulse" />
+            <Flame className="w-5 h-5 text-[#8B5CF6] animate-pulse" />
             <h2 className="font-outfit font-black text-lg uppercase tracking-wider text-white">
               🔥 Trending Now
             </h2>
@@ -434,7 +434,7 @@ export const Home = () => {
 
 
       {/* --- SECTION 7: TRUST BAR with GSAP ScrollTrigger stagger --- */}
-      <section className="py-20 bg-[#08080C]/25 border-t border-white/5 relative overflow-hidden">
+      <section className="py-20 bg-[#07070A]/25 border-t border-white/5 relative overflow-hidden">
         {/* Structural dots backgrounds */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
@@ -457,7 +457,7 @@ export const Home = () => {
 
             {/* Badge 2 */}
             <div className="trust-badge flex items-start gap-4 p-5 rounded-2xl glass-card cyber-border transition-all">
-              <div className="p-3 bg-[#FFB800]/10 rounded-full border border-[#FFB800]/20 text-[#FFB800]">
+              <div className="p-3 bg-secondary/10 rounded-full border border-secondary/20 text-secondary">
                 <Lock className="w-6 h-6" />
               </div>
               <div>
@@ -487,7 +487,7 @@ export const Home = () => {
 
             {/* Badge 4 */}
             <div className="trust-badge flex items-start gap-4 p-5 rounded-2xl glass-card cyber-border transition-all">
-              <div className="p-3 bg-[#FFB800]/10 rounded-full border border-[#FFB800]/20 text-[#FFB800]">
+              <div className="p-3 bg-secondary/10 rounded-full border border-secondary/20 text-secondary">
                 <MessageCircle className="w-6 h-6" />
               </div>
               <div>

@@ -1,10 +1,10 @@
 export const BRAND_CONFIG = {
   name: "FlashGrab",
   tagline: "Grab The Movement",
-  primaryColor: "#FF4500", // orange-red
-  secondaryColor: "#FFB800", // yellow
-  backgroundDark: "#0C0C0C",
-  backgroundLight: "#111111",
+  primaryColor: "#8B5CF6", // electric violet
+  secondaryColor: "#06B6D4", // neon cyan
+  backgroundDark: "#030304",
+  backgroundLight: "#07070A",
   email: "contact@flashgrab.in",
   instagram: "https://instagram.com/flashgrab",
   youtube: "https://youtube.com/@flashgrab",

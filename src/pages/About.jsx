@@ -9,7 +9,7 @@ export const About = () => {
       
       {/* Title Header */}
       <div className="text-center">
-        <span className="text-[#FF4500] text-xs font-outfit font-bold uppercase tracking-widest bg-[#FF4500]/10 px-3 py-1 rounded border border-[#FF4500]/25">
+        <span className="text-[#8B5CF6] text-xs font-outfit font-bold uppercase tracking-widest bg-[#8B5CF6]/10 px-3 py-1 rounded border border-[#8B5CF6]/25">
           Who We Are
         </span>
         <h1 className="font-outfit font-black text-4xl sm:text-6xl uppercase tracking-tighter text-gradient-primary mt-4">
@@ -37,7 +37,7 @@ export const About = () => {
 
         {/* Core Value 2 */}
         <div className="p-6 rounded-2xl glass-card border border-white/5 space-y-3.5">
-          <div className="p-3 bg-[#FFB800]/10 text-[#FFB800] border border-[#FFB800]/20 rounded-full inline-block">
+          <div className="p-3 bg-[#06B6D4]/10 text-[#06B6D4] border border-[#06B6D4]/20 rounded-full inline-block">
             <Target className="w-6 h-6" />
           </div>
           <h3 className="font-outfit font-black text-lg text-white uppercase tracking-wider">

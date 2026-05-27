@@ -30,7 +30,7 @@ export const OrderConfirmation = () => {
         </div>
       </div>
 
-      <span className="text-[#FF4500] text-xs font-outfit font-bold uppercase tracking-widest bg-[#FF4500]/10 px-3 py-1 rounded border border-[#FF4500]/25">
+      <span className="text-[#8B5CF6] text-xs font-outfit font-bold uppercase tracking-widest bg-[#8B5CF6]/10 px-3 py-1 rounded border border-[#8B5CF6]/25">
         Grab Captured Successfully
       </span>
       
@@ -49,7 +49,7 @@ export const OrderConfirmation = () => {
         <div className="flex justify-between items-center border-b border-white/5 pb-3">
           <div>
             <span className="text-[10px] uppercase font-outfit font-black tracking-wider text-white/40 block">Order Reference ID</span>
-            <span className="font-mono font-black text-sm text-[#FFB800]">{orderNo}</span>
+            <span className="font-mono font-black text-sm text-[#06B6D4]">{orderNo}</span>
           </div>
           <div className="text-right">
             <span className="text-[10px] uppercase font-outfit font-black tracking-wider text-white/40 block">Total Charged</span>
@@ -72,7 +72,7 @@ export const OrderConfirmation = () => {
           {/* Shipping Info */}
           <div className="space-y-3 p-4 bg-[#111115] border border-white/5 rounded-xl">
             <h4 className="font-outfit font-bold text-white uppercase tracking-wider flex items-center gap-1.5 border-b border-white/5 pb-2">
-              <MapPin className="w-3.5 h-3.5 text-[#FFB800]" />
+              <MapPin className="w-3.5 h-3.5 text-[#06B6D4]" />
               Fulfillment Destination
             </h4>
             <p className="text-white/60 leading-normal line-clamp-2">

@@ -34,7 +34,7 @@ export const Contact = () => {
       
       {/* Title */}
       <div className="text-center mb-12">
-        <span className="text-[#FF4500] text-xs font-outfit font-bold uppercase tracking-widest bg-[#FF4500]/10 px-3 py-1 rounded border border-[#FF4500]/25">
+        <span className="text-[#8B5CF6] text-xs font-outfit font-bold uppercase tracking-widest bg-[#8B5CF6]/10 px-3 py-1 rounded border border-[#8B5CF6]/25">
           Get In Touch
         </span>
         <h1 className="font-outfit font-black text-4xl sm:text-5xl uppercase tracking-tighter text-white mt-4">
@@ -67,12 +67,12 @@ export const Contact = () => {
             </div>
 
             <div className="flex gap-3 items-center text-xs">
-              <div className="p-2 bg-[#FFB800]/10 rounded-lg text-[#FFB800] border border-[#FFB800]/15">
+              <div className="p-2 bg-[#06B6D4]/10 rounded-lg text-[#06B6D4] border border-[#06B6D4]/15">
                 <MessageSquare className="w-4.5 h-4.5" />
               </div>
               <div>
                 <span className="text-white/40 block">Instagram Support</span>
-                <a href={BRAND_CONFIG.instagram} target="_blank" rel="noopener noreferrer" className="font-outfit text-white font-bold hover:text-[#FFB800] transition-colors">
+                <a href={BRAND_CONFIG.instagram} target="_blank" rel="noopener noreferrer" className="font-outfit text-white font-bold hover:text-[#06B6D4] transition-colors">
                   @flashgrab
                 </a>
               </div>

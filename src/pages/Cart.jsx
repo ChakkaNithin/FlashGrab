@@ -146,7 +146,7 @@ export const Cart = () => {
                   <Truck className="w-3.5 h-3.5" />
                   {BRAND_CONFIG.shippingPolicy.badge}
                 </p>
-                <p className="flex items-center gap-1.5 font-outfit font-bold text-white/80 text-[#FFB800]">
+                <p className="flex items-center gap-1.5 font-outfit font-bold text-white/80 text-[#06B6D4]">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   Razorpay SSL Protected Checkouts
                 </p>

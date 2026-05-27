@@ -35,13 +35,13 @@ const ScrollToTop = () => {
 // Global Footer Component matching requirements
 const Footer = () => {
   return (
-    <footer className="bg-[#0C0C0C] border-t border-white/5 pt-16 pb-8 mt-20 text-xs">
+    <footer className="bg-[#030304] border-t border-white/5 pt-16 pb-8 mt-20 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Top Row: Logo Lockup */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pb-8 border-b border-white/5">
           <Logo className="h-12" showTagline={true} />
-          <span className="font-outfit font-black text-[#FF4500] uppercase tracking-widest text-[10px] animate-pulse bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+          <span className="font-outfit font-black text-[#8B5CF6] uppercase tracking-widest text-[10px] animate-pulse bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
             ⚡ Active Flash Drops
           </span>
         </div>

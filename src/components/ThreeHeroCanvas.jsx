@@ -21,19 +21,19 @@ export const ThreeHeroCanvas = () => {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     containerRef.current.appendChild(renderer.domElement);
 
-    // 2. Generate custom glowing round particle texture programmatically
+    // 2. Generate custom glowing round particle texture programmatically (Theme A: Violet & Cyan core)
     const createCircleTexture = () => {
       const canvas = document.createElement('canvas');
       canvas.width = 64;
       canvas.height = 64;
       const ctx = canvas.getContext('2d');
       
-      // Draw smooth radial gradient for organic, intense glow
+      // Radial gradient centered for beautiful, organic soft neon energy
       const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
       grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
       grad.addColorStop(0.15, 'rgba(255, 255, 255, 0.9)');
-      grad.addColorStop(0.4, 'rgba(255, 69, 0, 0.45)');
-      grad.addColorStop(0.7, 'rgba(255, 184, 0, 0.15)');
+      grad.addColorStop(0.4, 'rgba(139, 92, 246, 0.45)'); // Electric Violet
+      grad.addColorStop(0.7, 'rgba(6, 182, 212, 0.15)');  // Neon Cyan
       grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       
       ctx.fillStyle = grad;
@@ -44,7 +44,7 @@ export const ThreeHeroCanvas = () => {
 
     const particleTexture = createCircleTexture();
 
-    // 3. Build particle geometries (300 particles for rich, premium volume)
+    // 3. Build particle geometries (300 particles for high-end luxury volume)
     const particleCount = 300;
     const geometry = new THREE.BufferGeometry();
     
@@ -53,8 +53,8 @@ export const ThreeHeroCanvas = () => {
     const sizes = new Float32Array(particleCount);
     const velocities = [];
 
-    const colorOrange = new THREE.Color('#FF4500');
-    const colorYellow = new THREE.Color('#FFB800');
+    const colorViolet = new THREE.Color('#8B5CF6');
+    const colorCyan = new THREE.Color('#06B6D4');
 
     for (let i = 0; i < particleCount; i++) {
       // position distributions
@@ -62,8 +62,8 @@ export const ThreeHeroCanvas = () => {
       positions[i * 3 + 1] = (Math.random() - 0.5) * 55;
       positions[i * 3 + 2] = (Math.random() - 0.5) * 45;
 
-      // premium colors
-      const mixedColor = Math.random() > 0.4 ? colorOrange : colorYellow;
+      // premium Violet & Cyan colors
+      const mixedColor = Math.random() > 0.45 ? colorViolet : colorCyan;
       colors[i * 3] = mixedColor.r;
       colors[i * 3 + 1] = mixedColor.g;
       colors[i * 3 + 2] = mixedColor.b;
@@ -82,7 +82,7 @@ export const ThreeHeroCanvas = () => {
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-    // Custom shader material for pulsing particle sizing
+    // Custom PointsMaterial
     const material = new THREE.PointsMaterial({
       size: 1.8,
       map: particleTexture,
@@ -96,11 +96,11 @@ export const ThreeHeroCanvas = () => {
     const particles = new THREE.Points(geometry, material);
     scene.add(particles);
 
-    // 4. Subtle, beautiful holographic grid at the bottom for geometric structure
-    const gridHelper = new THREE.GridHelper(70, 24, '#FF4500', '#FFB800');
+    // 4. Glowing Holographic Grid using Violet & Cyan
+    const gridHelper = new THREE.GridHelper(70, 24, '#8B5CF6', '#06B6D4');
     gridHelper.position.y = -22;
     gridHelper.position.z = -10;
-    // Fade out colors slightly for elegant look
+    
     if (gridHelper.material) {
       gridHelper.material.opacity = 0.08;
       gridHelper.material.transparent = true;
