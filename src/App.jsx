@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
-import { Heart } from 'lucide-react';
 
 // Core Components
 import { Navbar } from './components/Navbar';
@@ -163,7 +162,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-white/5 text-white/30 text-[10px] font-bold uppercase tracking-wider">
           <p>© {new Date().getFullYear()} FlashGrab. All rights reserved.</p>
           <p className="flex items-center gap-1 text-white/40">
-            Made with <Heart className="w-3.5 h-3.5 text-primary fill-current animate-pulse" /> in India
+            Made with ❤️ in India
           </p>
         </div>
 

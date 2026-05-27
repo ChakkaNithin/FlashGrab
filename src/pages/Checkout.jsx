@@ -3,11 +3,16 @@ import { useNavigate, Link } from 'react-router-dom';
 import { CreditCard, Truck, ShieldCheck, ShoppingBag, ArrowLeft } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { useCurrency } from '../hooks/useCurrency';
+import { useCurrencyStore } from '../store/useCurrencyStore';
 import { BRAND_CONFIG } from '../config/social';
+
+const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY_ID || '';
+const isRazorpayConfigured = RAZORPAY_KEY && !RAZORPAY_KEY.includes('your_razorpay_key_here');
 
 export const Checkout = () => {
   const navigate = useNavigate();
-  const { formatPrice } = useCurrency();
+  const { formatPrice, convertPrice } = useCurrency();
+  const currency = useCurrencyStore((state) => state.currency);
   
   const cart = useCartStore((state) => state.cart);
   const clearCart = useCartStore((state) => state.clearCart);
@@ -27,7 +32,6 @@ export const Checkout = () => {
     zip: '',
     country: '',
     phone: '',
-    paymentMethod: 'card'
   });
 
   const [isProcessing, setIsProcessing] = useState(false);
@@ -36,25 +40,80 @@ export const Checkout = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // Navigate to order confirmation with details
+  const completeOrder = () => {
+    clearCart();
+    navigate('/order-confirmation', {
+      state: {
+        customerName: `${formData.firstName} ${formData.lastName}`,
+        email: formData.email,
+        address: `${formData.address}, ${formData.city}, ${formData.state} - ${formData.zip}`,
+        subtotal: formatPrice(subtotalINR)
+      }
+    });
+  };
+
+  // Razorpay Payment Handler
+  const initiateRazorpay = () => {
+    const amountInPaise = Math.round(subtotalINR * 100); // Razorpay expects paise
+
+    const options = {
+      key: RAZORPAY_KEY,
+      amount: amountInPaise,
+      currency: 'INR',
+      name: 'FlashGrab',
+      description: `Order of ${cartCount} items`,
+      handler: function (response) {
+        // Payment success
+        console.log('Razorpay payment successful:', response.razorpay_payment_id);
+        completeOrder();
+      },
+      prefill: {
+        name: `${formData.firstName} ${formData.lastName}`,
+        email: formData.email,
+        contact: formData.phone,
+      },
+      theme: {
+        color: '#FF4500'
+      },
+      modal: {
+        ondismiss: function () {
+          setIsProcessing(false);
+        }
+      }
+    };
+
+    try {
+      const razorpay = new window.Razorpay(options);
+      razorpay.open();
+    } catch (err) {
+      console.error('Razorpay initialization failed:', err);
+      // Fallback to simulated checkout
+      simulatePayment();
+    }
+  };
+
+  // Simulated payment (fallback when Razorpay key is placeholder)
+  const simulatePayment = () => {
+    setIsProcessing(true);
+    setTimeout(() => {
+      setIsProcessing(false);
+      completeOrder();
+    }, 1800);
+  };
+
   const handlePlaceOrder = (e) => {
     e.preventDefault();
     if (cart.length === 0) return;
 
     setIsProcessing(true);
 
-    // Simulate Payment Gateway Authorization Delay (1.8 seconds)
-    setTimeout(() => {
-      setIsProcessing(false);
-      clearCart(); // Reset cart state
-      navigate('/order-confirmation', {
-        state: {
-          customerName: `${formData.firstName} ${formData.lastName}`,
-          email: formData.email,
-          address: `${formData.address}, ${formData.city}, ${formData.state} - ${formData.zip}`,
-          subtotal: formatPrice(subtotalINR)
-        }
-      });
-    }, 1800);
+    if (isRazorpayConfigured && window.Razorpay) {
+      initiateRazorpay();
+    } else {
+      // Simulate payment when Razorpay is not configured
+      simulatePayment();
+    }
   };
 
   if (cart.length === 0) {
@@ -82,7 +141,7 @@ export const Checkout = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        {/* Left Side: Shipping Address & Payment Forms (7 cols) */}
+        {/* Left Side: Shipping Address Form (7 cols) */}
         <form onSubmit={handlePlaceOrder} className="lg:col-span-7 space-y-6">
           
           {/* Customer Info Box */}
@@ -186,79 +245,28 @@ export const Checkout = () => {
             />
           </div>
 
-          {/* Payment Method Selector Box */}
+          {/* Payment Method Info Box */}
           <div className="p-6 rounded-2xl glass-card border border-white/5 space-y-4">
             <h3 className="font-outfit font-bold text-sm uppercase tracking-wider text-primary">
-              3. Secure Payment Gateway
+              3. Secure Payment via Razorpay
             </h3>
-            
-            <div className="grid grid-cols-2 gap-4">
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, paymentMethod: 'card' })}
-                className={`p-4 rounded-xl border-2 font-outfit font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all ${
-                  formData.paymentMethod === 'card'
-                    ? 'border-primary text-primary bg-primary/5'
-                    : 'border-white/5 text-white/50'
-                }`}
-              >
-                <CreditCard className="w-4 h-4" />
-                Credit/Debit Card
-              </button>
-              
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, paymentMethod: 'upi' })}
-                className={`p-4 rounded-xl border-2 font-outfit font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all ${
-                  formData.paymentMethod === 'upi'
-                    ? 'border-primary text-primary bg-primary/5'
-                    : 'border-white/5 text-white/50'
-                }`}
-              >
-                📱 UPI / NetBanking
-              </button>
+            <div className="flex items-center gap-3 p-4 bg-[#111115] border border-white/5 rounded-xl text-xs text-white/60">
+              <CreditCard className="w-5 h-5 text-[#FFB800] flex-shrink-0" />
+              <div>
+                <p className="font-outfit font-bold text-white/80">
+                  {isRazorpayConfigured ? 'Razorpay Secure Gateway' : 'Demo Checkout Mode'}
+                </p>
+                <p className="mt-0.5">
+                  {isRazorpayConfigured 
+                    ? 'You will be redirected to Razorpay\'s secure payment gateway to complete your payment via Credit/Debit Card, UPI, or Net Banking.'
+                    : 'Razorpay key not configured — checkout will be simulated for demo purposes.'
+                  }
+                </p>
+              </div>
             </div>
-
-            {formData.paymentMethod === 'card' ? (
-              <div className="space-y-4 pt-2">
-                <input
-                  type="text"
-                  placeholder="Cardholder Name"
-                  className="w-full bg-[#16161C] border border-white/5 text-white placeholder-white/30 rounded-lg p-3 text-sm outline-none"
-                />
-                <input
-                  type="text"
-                  placeholder="16-Digit Card Number"
-                  maxLength={16}
-                  className="w-full bg-[#16161C] border border-white/5 text-white placeholder-white/30 rounded-lg p-3 text-sm outline-none"
-                />
-                <div className="grid grid-cols-2 gap-4">
-                  <input
-                    type="text"
-                    placeholder="MM / YY"
-                    maxLength={5}
-                    className="w-full bg-[#16161C] border border-white/5 text-white placeholder-white/30 rounded-lg p-3 text-sm outline-none"
-                  />
-                  <input
-                    type="password"
-                    placeholder="CVV (3-digit)"
-                    maxLength={3}
-                    className="w-full bg-[#16161C] border border-white/5 text-white placeholder-white/30 rounded-lg p-3 text-sm outline-none"
-                  />
-                </div>
-              </div>
-            ) : (
-              <div className="pt-2">
-                <input
-                  type="text"
-                  placeholder="Enter UPI ID (e.g. name@okhdfcbank)"
-                  className="w-full bg-[#16161C] border border-white/5 text-white placeholder-white/30 rounded-lg p-3 text-sm outline-none"
-                />
-              </div>
-            )}
           </div>
 
-          {/* Secure Place Order Trigger Button */}
+          {/* Secure Place Order Button */}
           <button
             type="submit"
             disabled={isProcessing}
@@ -267,10 +275,10 @@ export const Checkout = () => {
             {isProcessing ? (
               <span className="flex items-center justify-center gap-2">
                 <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                Authorizing Gateway Transaction...
+                Processing Payment...
               </span>
             ) : (
-              `Authorize Payment & Grab Deal — ${formatPrice(subtotalINR)}`
+              `Pay ${formatPrice(subtotalINR)} — Place Order`
             )}
           </button>
 

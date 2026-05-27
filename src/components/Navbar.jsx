@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ShoppingCart, Search, Globe, ChevronDown } from 'lucide-react';
@@ -22,6 +22,8 @@ export const Navbar = () => {
   const currentSymbol = useCurrencyStore((state) => state.symbol);
   const setCurrency = useCurrencyStore((state) => state.setCurrency);
   const rates = useCurrencyStore((state) => state.rates);
+  const getAvailableCurrencies = useCurrencyStore((state) => state.getAvailableCurrencies);
+  const getSymbol = useCurrencyStore((state) => state.getSymbol);
 
   // Component UI States
   const [isShrunk, setIsShrunk] = useState(false);
@@ -30,12 +32,24 @@ export const Navbar = () => {
   const [searchResults, setSearchResults] = useState([]);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
+  const [currencyFilter, setCurrencyFilter] = useState('');
 
   const searchRef = useRef(null);
   const currencyRef = useRef(null);
 
   // Total cart items count
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+
+  // Dynamic currency list from API rates
+  const availableCurrencies = useMemo(() => getAvailableCurrencies(), [rates]);
+  
+  // Filtered currencies for dropdown search
+  const filteredCurrencies = useMemo(() => {
+    if (!currencyFilter.trim()) return availableCurrencies;
+    return availableCurrencies.filter(c => 
+      c.toLowerCase().includes(currencyFilter.toLowerCase())
+    );
+  }, [availableCurrencies, currencyFilter]);
 
   // 1. Listen scroll to shrink navbar height
   useEffect(() => {
@@ -73,6 +87,7 @@ export const Navbar = () => {
       }
       if (currencyRef.current && !currencyRef.current.contains(e.target)) {
         setIsCurrencyOpen(false);
+        setCurrencyFilter('');
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -102,9 +117,6 @@ export const Navbar = () => {
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' }
   ];
-
-  // List of currency options
-  const currenciesSupported = ['INR', 'USD', 'EUR', 'GBP', 'AED', 'AUD', 'JPY', 'CAD', 'SGD'];
 
   return (
     <>
@@ -199,14 +211,17 @@ export const Navbar = () => {
               ))}
             </nav>
 
-            {/* Currency Selector */}
+            {/* Currency Selector Dropdown */}
             <div ref={currencyRef} className="relative">
               <button
-                onClick={() => setIsCurrencyOpen(!isCurrencyOpen)}
+                onClick={() => {
+                  setIsCurrencyOpen(!isCurrencyOpen);
+                  setCurrencyFilter('');
+                }}
                 className="flex items-center gap-1.5 bg-[#16161C]/75 border border-white/5 hover:border-white/10 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full font-outfit font-black text-xs text-white uppercase tracking-wider transition-all"
               >
                 <Globe className="w-3.5 h-3.5 text-secondary" />
-                <span>{currentCurrency} {currentSymbol}</span>
+                <span>{currentCurrency} {currentSymbol.trim()}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isCurrencyOpen ? 'rotate-180' : ''}`} />
               </button>
 
@@ -216,22 +231,40 @@ export const Navbar = () => {
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 5 }}
-                    className="absolute right-0 mt-2 w-32 rounded-xl glass-card border border-white/5 overflow-hidden shadow-2xl py-1 z-50"
+                    className="absolute right-0 mt-2 w-44 rounded-xl glass-card border border-white/5 overflow-hidden shadow-2xl z-50"
                   >
-                    {currenciesSupported.map((curr) => (
-                      <button
-                        key={curr}
-                        onClick={() => {
-                          setCurrency(curr);
-                          setIsCurrencyOpen(false);
-                        }}
-                        className={`w-full text-left font-outfit font-bold text-xs uppercase px-4 py-2 hover:bg-primary hover:text-white transition-colors flex justify-between ${
-                          currentCurrency === curr ? 'text-primary bg-white/5' : 'text-white/70'
-                        }`}
-                      >
-                        <span>{curr}</span>
-                      </button>
-                    ))}
+                    {/* Search filter */}
+                    <div className="p-2 border-b border-white/5">
+                      <input
+                        type="text"
+                        placeholder="Filter..."
+                        value={currencyFilter}
+                        onChange={(e) => setCurrencyFilter(e.target.value)}
+                        className="w-full bg-[#16161C] text-xs text-white placeholder-white/30 px-3 py-1.5 rounded-md border border-white/5 outline-none focus:border-primary/40"
+                        autoFocus
+                      />
+                    </div>
+                    <div className="max-h-60 overflow-y-auto no-scrollbar py-1">
+                      {filteredCurrencies.map((curr) => (
+                        <button
+                          key={curr}
+                          onClick={() => {
+                            setCurrency(curr);
+                            setIsCurrencyOpen(false);
+                            setCurrencyFilter('');
+                          }}
+                          className={`w-full text-left font-outfit font-bold text-xs uppercase px-4 py-2 hover:bg-primary hover:text-white transition-colors flex justify-between items-center ${
+                            currentCurrency === curr ? 'text-primary bg-white/5' : 'text-white/70'
+                          }`}
+                        >
+                          <span>{curr}</span>
+                          <span className="text-white/30 text-[10px]">{getSymbol(curr).trim()}</span>
+                        </button>
+                      ))}
+                      {filteredCurrencies.length === 0 && (
+                        <div className="px-4 py-3 text-xs text-white/30 text-center">No match</div>
+                      )}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -283,7 +316,7 @@ export const Navbar = () => {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'tween', duration: 0.35 }}
-              className="fixed inset-y-0 left-0 w-72 bg-[#0C0C0C] border-r border-white/5 z-50 p-6 flex flex-col gap-8 md:hidden"
+              className="fixed inset-y-0 left-0 w-72 bg-[#0C0C0C] border-r border-white/5 z-50 p-6 flex flex-col gap-6 md:hidden overflow-y-auto no-scrollbar"
             >
               <div className="flex items-center justify-between">
                 <Logo className="h-8" />
@@ -308,7 +341,7 @@ export const Navbar = () => {
               </form>
 
               {/* Navigation list */}
-              <nav className="flex flex-col gap-6">
+              <nav className="flex flex-col gap-5">
                 {navLinks.map((link) => (
                   <Link
                     key={link.label}
@@ -320,6 +353,28 @@ export const Navbar = () => {
                   </Link>
                 ))}
               </nav>
+
+              {/* Mobile Currency Selector */}
+              <div className="space-y-2 border-t border-white/5 pt-4">
+                <span className="text-[10px] uppercase font-outfit font-black tracking-widest text-white/40 block">
+                  Currency
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {availableCurrencies.slice(0, 12).map((curr) => (
+                    <button
+                      key={curr}
+                      onClick={() => setCurrency(curr)}
+                      className={`px-3 py-1.5 rounded-lg font-outfit font-bold text-xs uppercase border transition-all ${
+                        currentCurrency === curr
+                          ? 'border-primary text-primary bg-primary/5'
+                          : 'border-white/5 text-white/50 hover:border-white/20'
+                      }`}
+                    >
+                      {curr}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
               {/* Mobile Footer brand */}
               <div className="mt-auto border-t border-white/5 pt-4 text-center">
