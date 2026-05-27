@@ -269,7 +269,7 @@ export const shopifyService = {
 
     try {
       const response = await axios.post(
-        `https://${STORE_DOMAIN}/api/2023-07/graphql.json`,
+        `https://${STORE_DOMAIN}/api/2026-04/graphql.json`,
         { query: graphqlQuery, variables },
         {
           headers: {
