@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { motion, useScroll, useTransform, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import { getAllCollections, getBestSellers } from '../lib/shopify'
+import { getBestSellers } from '../lib/shopify'
 import ProductCard from '../components/ProductCard'
 import ProductCardSkeleton from '../components/skeletons/ProductCardSkeleton'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
@@ -280,90 +280,194 @@ function HeroSection() {
   )
 }
 
-const CATEGORY_BG = {
-  Women: {
-    gradient: 'linear-gradient(145deg, #1a0f0a 0%, #2d1a12 35%, #1f1209 70%, #0f0804 100%)',
-    glow: 'radial-gradient(ellipse at 30% 70%, rgba(245,226,0,0.12) 0%, transparent 55%)',
-    pattern: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='0.5'%3E%3Cline x1='0' y1='60' x2='60' y2='0'/%3E%3C/g%3E%3C/svg%3E")`,
-    accent: 'rgba(205,133,63,0.15)',
-    letter: 'W',
-  },
-  Men: {
-    gradient: 'linear-gradient(145deg, #080c14 0%, #0f1829 35%, #0a1020 70%, #060a10 100%)',
-    glow: 'radial-gradient(ellipse at 70% 30%, rgba(60,120,255,0.1) 0%, transparent 55%)',
-    pattern: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='0.5'%3E%3Crect x='0' y='0' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E")`,
-    accent: 'rgba(60,120,255,0.12)',
-    letter: 'M',
-  },
-  'Bags & Shoes': {
-    gradient: 'linear-gradient(145deg, #0f0c08 0%, #1e1810 35%, #140f08 70%, #0a0806 100%)',
-    glow: 'radial-gradient(ellipse at 60% 60%, rgba(180,140,60,0.12) 0%, transparent 55%)',
-    pattern: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.8' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E")`,
-    accent: 'rgba(180,140,60,0.12)',
-    letter: 'B',
-  },
-}
-
-function CategoryTileBg({ catKey, index }) {
-  const bg = CATEGORY_BG[catKey] || CATEGORY_BG.Women
+function WomenArtwork() {
   return (
-    <div className="absolute inset-0">
-      {/* Base gradient */}
-      <div className="absolute inset-0" style={{ background: bg.gradient }} />
-      {/* Pattern overlay */}
-      <div className="absolute inset-0 opacity-100" style={{ backgroundImage: bg.pattern, backgroundSize: index === 1 ? '40px 40px' : index === 2 ? '20px 20px' : '60px 60px' }} />
-      {/* Glow */}
-      <div className="absolute inset-0" style={{ background: bg.glow }} />
-      {/* Giant ghost letter */}
-      <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none select-none">
-        <span
-          className="font-outfit font-black text-white select-none"
-          style={{
-            fontSize: 'clamp(12rem, 35vw, 28rem)',
-            opacity: 0.04,
-            lineHeight: 1,
-            letterSpacing: '-0.05em',
-            transform: 'translateY(15%)',
-          }}
-        >
-          {bg.letter}
-        </span>
-      </div>
-      {/* Accent ring */}
-      <div
-        className="absolute rounded-full"
-        style={{
-          width: '300px', height: '300px',
-          background: `radial-gradient(circle, ${bg.accent} 0%, transparent 70%)`,
-          top: index === 0 ? '-60px' : '50%',
-          right: index === 0 ? '-60px' : 'auto',
-          left: index !== 0 ? '-60px' : 'auto',
-          transform: index !== 0 ? 'translateY(-50%)' : 'none',
-        }}
-      />
-      {/* Bottom fade */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+    <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(145deg, #1a0d14 0%, #2a1020 50%, #0f0810 100%)' }} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 30% 60%, rgba(220,100,150,0.18) 0%, transparent 55%)' }} />
+      {[380, 280, 180, 90].map((s, i) => (
+        <motion.div key={i} className="absolute rounded-full"
+          style={{ width: s, height: s, border: `1px solid rgba(240,160,200,${0.12 - i * 0.02})`, top: '50%', left: '50%', marginLeft: -s/2, marginTop: -s/2 }}
+          animate={{ rotate: i % 2 === 0 ? 360 : -360, scale: [1, 1.03, 1] }}
+          transition={{ rotate: { duration: 18 + i * 6, repeat: Infinity, ease: 'linear' }, scale: { duration: 4 + i, repeat: Infinity } }}
+        />
+      ))}
+      {[...Array(6)].map((_, i) => (
+        <motion.div key={i} className="absolute"
+          style={{ width: 6, height: 6, background: 'rgba(240,160,200,0.6)', borderRadius: '50%', top: `${15 + i * 14}%`, left: `${10 + i * 13}%` }}
+          animate={{ y: [-10, 10, -10], opacity: [0.2, 0.8, 0.2], scale: [1, 1.4, 1] }}
+          transition={{ duration: 3 + i * 0.5, repeat: Infinity, delay: i * 0.4 }}
+        />
+      ))}
+      <motion.div className="absolute" style={{ width: 2, height: '60%', background: 'linear-gradient(180deg, transparent, rgba(240,160,200,0.4), transparent)', top: '20%', left: '50%' }}
+        animate={{ opacity: [0, 1, 0], scaleY: [0.5, 1, 0.5] }} transition={{ duration: 3, repeat: Infinity }} />
+      <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
     </div>
   )
 }
 
-function CategoryShowcase({ collections }) {
+function MenArtwork() {
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(145deg, #070c18 0%, #0d1830 50%, #060a14 100%)' }} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 65% 35%, rgba(60,120,255,0.2) 0%, transparent 55%)' }} />
+      <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+      {[250, 170].map((s, i) => (
+        <motion.div key={i} className="absolute"
+          style={{ width: s, height: s, border: `1px solid rgba(100,160,255,${0.2 - i * 0.05})`, top: '50%', left: '50%', marginLeft: -s/2, marginTop: -s/2, rotate: '45deg' }}
+          animate={{ rotate: [45, 90, 45], scale: [1, 1.06, 1] }}
+          transition={{ duration: 6 + i * 2, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      ))}
+      <motion.svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 400" style={{ opacity: 0.08 }}>
+        <motion.line x1="0" y1="200" x2="400" y2="200" stroke="white" strokeWidth="0.5"
+          animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 2, repeat: Infinity }} />
+        <motion.line x1="200" y1="0" x2="200" y2="400" stroke="white" strokeWidth="0.5"
+          animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 2, repeat: Infinity }} />
+        <motion.circle cx="200" cy="200" r="80" fill="none" stroke="white" strokeWidth="0.5" strokeDasharray="10 5"
+          animate={{ rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: 'linear' }} style={{ transformOrigin: '200px 200px' }} />
+      </motion.svg>
+      {[...Array(4)].map((_, i) => (
+        <motion.div key={i} className="absolute"
+          style={{ width: 4, height: 4, background: 'rgba(100,160,255,0.8)', top: `${20 + i * 20}%`, right: `${10 + i * 8}%` }}
+          animate={{ opacity: [0, 1, 0], scale: [0, 1.5, 0] }}
+          transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+    </div>
+  )
+}
+
+function BagsArtwork() {
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(145deg, #110c04 0%, #201608 50%, #0d0a04 100%)' }} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 55% 55%, rgba(200,150,40,0.22) 0%, transparent 55%)' }} />
+      {[360, 260, 160, 80].map((s, i) => (
+        <motion.div key={i} className="absolute rounded-full"
+          style={{ width: s, height: s, border: `1px solid rgba(210,170,60,${0.15 - i * 0.02})`, top: '50%', left: '50%', marginLeft: -s/2, marginTop: -s/2 }}
+          animate={{ rotate: i % 2 === 0 ? 360 : -360 }}
+          transition={{ duration: 20 - i * 3, repeat: Infinity, ease: 'linear' }}
+        />
+      ))}
+      <motion.div className="absolute rounded-full"
+        style={{ width: 20, height: 20, background: 'radial-gradient(circle, rgba(255,200,60,0.9), rgba(200,140,20,0.4))', top: 'calc(50% - 130px)', left: '50%', marginLeft: -10 }}
+        animate={{ scale: [1, 1.5, 1], opacity: [0.6, 1, 0.6] }}
+        transition={{ duration: 2, repeat: Infinity }}
+      />
+      {[...Array(5)].map((_, i) => {
+        const angle = (i / 5) * Math.PI * 2
+        return (
+          <motion.div key={i} className="absolute rounded-full"
+            style={{ width: 5, height: 5, background: 'rgba(210,170,60,0.7)', top: `calc(50% + ${Math.sin(angle) * 140}px)`, left: `calc(50% + ${Math.cos(angle) * 140}px)` }}
+            animate={{ scale: [1, 1.8, 1], opacity: [0.4, 1, 0.4] }}
+            transition={{ duration: 2, repeat: Infinity, delay: i * 0.4 }}
+          />
+        )
+      })}
+      <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px)', backgroundSize: '25px 25px' }} />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+    </div>
+  )
+}
+
+const CAT_ARTWORK = { Women: WomenArtwork, Men: MenArtwork, 'Bags & Shoes': BagsArtwork }
+
+function CategoryTile3D({ cat, index, visible }) {
+  const tileRef = useRef(null)
+  const rotateX = useMotionValue(0)
+  const rotateY = useMotionValue(0)
+  const springX = useSpring(rotateX, { stiffness: 120, damping: 20 })
+  const springY = useSpring(rotateY, { stiffness: 120, damping: 20 })
+  const Artwork = CAT_ARTWORK[cat.key]
+
+  const handleMouseMove = useCallback((e) => {
+    if (!tileRef.current) return
+    const rect = tileRef.current.getBoundingClientRect()
+    const x = (e.clientX - rect.left) / rect.width - 0.5
+    const y = (e.clientY - rect.top) / rect.height - 0.5
+    rotateX.set(-y * 14)
+    rotateY.set(x * 14)
+  }, [rotateX, rotateY])
+
+  const handleMouseLeave = useCallback(() => {
+    rotateX.set(0)
+    rotateY.set(0)
+  }, [rotateX, rotateY])
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 60, scale: 0.95 }}
+      animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
+      transition={{ duration: 0.8, delay: index * 0.18, ease: [0.16, 1, 0.3, 1] }}
+      style={{ perspective: '1000px' }}
+    >
+      <motion.div
+        ref={tileRef}
+        style={{ rotateX: springX, rotateY: springY, transformStyle: 'preserve-3d' }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative overflow-hidden cursor-pointer h-full min-h-[320px] group"
+      >
+        <Link to={`/collections/${cat.handle}`} className="block h-full">
+          <Artwork />
+
+          {/* Shine overlay on hover */}
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0) 100%)' }}
+            initial={{ opacity: 0 }}
+            whileHover={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          />
+
+          {/* Top badge */}
+          <motion.div
+            className="absolute top-5 left-5"
+            style={{ transform: 'translateZ(20px)' }}
+          >
+            <span className="text-[10px] font-outfit font-bold tracking-[0.2em] uppercase text-white/50 border border-white/15 px-2.5 py-1 backdrop-blur-sm">
+              {cat.sub}
+            </span>
+          </motion.div>
+
+          {/* Bottom content — lifted in Z */}
+          <div className="absolute bottom-0 inset-x-0 p-6 md:p-8" style={{ transform: 'translateZ(30px)' }}>
+            <motion.div
+              className="w-0 h-0.5 bg-brand-yellow mb-4 group-hover:w-14 transition-all duration-500"
+            />
+            <h3 className="font-outfit font-black text-white leading-none tracking-tight mb-3"
+              style={{ fontSize: index === 0 ? 'clamp(2.2rem, 4vw, 3.8rem)' : 'clamp(1.6rem, 3vw, 2.4rem)', textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}>
+              {cat.label}
+            </h3>
+            <div className="flex items-center gap-2 text-white/60 group-hover:text-brand-yellow transition-colors duration-300">
+              <span className="text-[11px] font-outfit font-black tracking-[0.22em] uppercase">{cat.cta}</span>
+              <motion.svg
+                className="w-3.5 h-3.5"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                animate={{ x: 0 }}
+                whileHover={{ x: 5 }}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </motion.svg>
+            </div>
+          </div>
+        </Link>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+function CategoryShowcase() {
   const { ref, visible } = useScrollAnimation()
 
-  const CATEGORY_ORDER = [
-    { key: 'Women', label: 'WOMEN', sub: 'New Collection', cta: 'SHOP COLLECTION', handle: 'womens-outerwear-jackets', size: 'large' },
-    { key: 'Men', label: 'MEN', sub: 'Essentials', cta: 'EXPLORE', handle: 'mens-outerwear-jackets', size: 'small' },
-    { key: 'Bags & Shoes', label: 'BAGS & SHOES', sub: 'Accessories', cta: 'EXPLORE', handle: 'womens-shoes', size: 'small' },
+  const CATEGORIES = [
+    { key: 'Women', label: 'WOMEN', sub: 'New Collection', cta: 'SHOP COLLECTION', handle: 'womens-outerwear-jackets' },
+    { key: 'Men', label: 'MEN', sub: 'Essentials', cta: 'EXPLORE', handle: 'mens-outerwear-jackets' },
+    { key: 'Bags & Shoes', label: 'BAGS & SHOES', sub: 'Accessories', cta: 'EXPLORE', handle: 'womens-shoes' },
   ]
-
-  function getCollectionImage(key) {
-    const col = collections.find(c => {
-      if (key === 'Women') return c.handle.startsWith('womens-') && !c.handle.includes('shoes') && !c.handle.includes('luggage') && !c.handle.includes('bags')
-      if (key === 'Men') return c.handle.startsWith('mens-') && !c.handle.includes('shoes') && !c.handle.includes('luggage') && !c.handle.includes('bags')
-      return c.handle.includes('-shoes') || c.handle.includes('luggage') || c.handle.includes('-bags')
-    })
-    return col?.image?.url
-  }
 
   return (
     <section ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
@@ -377,71 +481,10 @@ function CategoryShowcase({ collections }) {
         <h2 className="section-title text-3xl md:text-5xl">Shop by Category</h2>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:h-[72vh] min-h-[500px]">
-        {CATEGORY_ORDER.map((cat, i) => {
-          const imgUrl = getCollectionImage(cat.key)
-          return (
-            <motion.div
-              key={cat.key}
-              initial={{ opacity: 0, y: 50 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="relative overflow-hidden group cursor-pointer"
-            >
-              <Link to={`/collections/${cat.handle}`} className="block h-full min-h-[300px]">
-                <div className="absolute inset-0">
-                  {imgUrl ? (
-                    <>
-                      <img
-                        src={imgUrl}
-                        alt={cat.label}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-107"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                    </>
-                  ) : (
-                    <CategoryTileBg catKey={cat.key} index={i} />
-                  )}
-                </div>
-
-                {/* Top label */}
-                <div className="absolute top-5 left-5">
-                  <span className="text-[10px] font-outfit font-bold tracking-[0.2em] uppercase text-white/40 border border-white/15 px-2.5 py-1">
-                    {cat.sub}
-                  </span>
-                </div>
-
-                {/* Bottom content */}
-                <div className="absolute bottom-0 inset-x-0 p-6 md:p-8">
-                  {/* Yellow accent line animates in on hover */}
-                  <div className="w-0 group-hover:w-12 h-0.5 bg-brand-yellow mb-3 transition-all duration-400" />
-                  <motion.div whileHover={{ y: -4 }} transition={{ type: 'spring', stiffness: 300 }}>
-                    <h3 className="font-outfit font-black text-white leading-none tracking-tight mb-3"
-                      style={{ fontSize: i === 0 ? 'clamp(2rem, 4vw, 3.5rem)' : 'clamp(1.5rem, 3vw, 2.2rem)' }}>
-                      {cat.label}
-                    </h3>
-                    <div className="flex items-center gap-2 text-white/70 group-hover:text-brand-yellow transition-colors duration-300">
-                      <span className="text-[11px] font-outfit font-bold tracking-[0.2em] uppercase">
-                        {cat.cta}
-                      </span>
-                      <motion.svg
-                        animate={{ x: 0 }}
-                        whileHover={{ x: 4 }}
-                        className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-2"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                      </motion.svg>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Hover overlay shimmer */}
-                <div className="absolute inset-0 bg-brand-yellow/0 group-hover:bg-brand-yellow/5 transition-colors duration-500" />
-              </Link>
-            </motion.div>
-          )
-        })}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:h-[72vh]">
+        {CATEGORIES.map((cat, i) => (
+          <CategoryTile3D key={cat.key} cat={cat} index={i} visible={visible} />
+        ))}
       </div>
     </section>
   )
@@ -577,12 +620,6 @@ function NewsletterSection() {
 }
 
 export default function Home() {
-  const [collections, setCollections] = useState([])
-
-  useEffect(() => {
-    getAllCollections().then(setCollections)
-  }, [])
-
   return (
     <>
       <Helmet>
@@ -591,7 +628,7 @@ export default function Home() {
       </Helmet>
       <HeroSection />
       <TrustStrip />
-      <CategoryShowcase collections={collections} />
+      <CategoryShowcase />
       <BestSellers />
       <NewsletterSection />
     </>
