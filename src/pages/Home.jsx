@@ -149,11 +149,10 @@ function HeroSection() {
 
       {/* 3D parallax text container */}
       <motion.div
-        style={{ y, opacity }}
+        style={{ y, opacity, transformStyle: 'preserve-3d', perspective: '1200px' }}
         animate={{ rotateX: mousePos.y * 0.08, rotateY: mousePos.x * 0.05 }}
         transition={{ type: 'spring', stiffness: 60, damping: 20 }}
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full"
-        style={{ transformStyle: 'preserve-3d', perspective: '1200px' }}
       >
         <motion.p
           initial={{ opacity: 0, y: 20 }}
