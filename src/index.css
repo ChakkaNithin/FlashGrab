@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-jakarta text-brand-black bg-white;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: #F5E200;
+    color: #0A0A0A;
+  }
+}
+
+@layer components {
+  .text-stroke {
+    -webkit-text-stroke: 2px currentColor;
+    color: transparent;
+  }
+
+  .text-stroke-white {
+    -webkit-text-stroke: 2px white;
+    color: transparent;
+  }
+
+  .text-stroke-black {
+    -webkit-text-stroke: 2px #0A0A0A;
+    color: transparent;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      #f0f0f0 25%,
+      #e0e0e0 50%,
+      #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+
+  .btn-primary {
+    @apply bg-brand-black text-white font-outfit font-semibold tracking-widest text-xs px-8 py-4 hover:bg-brand-yellow hover:text-brand-black transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply border border-brand-black text-brand-black font-outfit font-semibold tracking-widest text-xs px-8 py-4 hover:bg-brand-black hover:text-white transition-all duration-300;
+  }
+
+  .btn-outline-white {
+    @apply border border-white text-white font-outfit font-semibold tracking-widest text-xs px-8 py-4 hover:bg-white hover:text-brand-black transition-all duration-300;
+  }
+
+  .section-title {
+    @apply font-outfit font-black tracking-tight;
+  }
+
+  .nav-link {
+    @apply font-outfit font-medium tracking-wider text-xs uppercase text-brand-black hover:text-gray-500 transition-colors duration-200;
+  }
+
+  .input-base {
+    @apply w-full border border-gray-200 px-4 py-3 text-sm font-jakarta focus:outline-none focus:border-brand-black transition-colors;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
